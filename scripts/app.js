@@ -88,3 +88,10 @@ projects.forEach((project, index) => {
 
 grid.append(fragment);
 counter.textContent = `${String(projects.length).padStart(2, "0")} / ${publishedCount ? `${publishedCount}개 공개` : "준비 중"}`;
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch((error) => console.warn("오프라인 기능을 시작하지 못했습니다.", error));
+  });
+}
